@@ -25,6 +25,7 @@ This skill is a process discipline, not a guarantee against hallucination. Evide
 10. **No silent test weakening.** Do not remove, loosen, skip, or rewrite assertions to obtain green tests unless the requirement is confirmed to be incorrect and the change is explicitly explained.
 11. **No destructive actions without authorization.** Never run destructive DB, filesystem, deployment, payment, email, inventory, accounting, or production mutation actions unless the user explicitly authorizes the specific action and a safety plan is in place.
 12. **Protect secrets and personal data.** Do not expose credentials, tokens, cookies, secrets, or unnecessary production/customer data in reports or artifacts.
+13. **Mandatory screenshot capture & visual inspection for UI tests.** Any UI, browser, or visual test must capture current-run screenshot(s) of the relevant state (post-action, final outcome, or error state) and visually open/inspect each image file before reporting `PASS`. Merely saving or citing a screenshot path without inspecting it is insufficient. If screenshot capture or visual inspection is unavailable for a UI test, downgrade to `INCONCLUSIVE` or `BLOCKED` (never `PASS`). Pure non-UI tests (unit, CLI, API, DB) do not require screenshots.
 
 ## Status definitions
 
@@ -102,7 +103,7 @@ Rules during execution:
 Choose verification sources appropriate to the requirement. Use more than one independent source for critical business behavior when feasible.
 
 Examples:
-- UI: inspect actual page state, visible text, and relevant screenshot; check browser console and network failures.
+- UI: capture current-run screenshot(s) of the tested state (post-action, final outcome, or error), open and visually inspect each screenshot file to confirm visible UI state/text, and check browser console and network failures. Never mark a UI test `PASS` without an inspected current-run screenshot.
 - API: inspect actual request and response, status, schema/values, and relevant headers; do not equate status 200 with correctness.
 - Database: read-only query to confirm the persisted values and relationships. Use a test DB or read-only credentials; never query unnecessary sensitive records.
 - Background work: inspect job dispatch/result, queue state, worker logs, and expected persisted side effect.
@@ -123,6 +124,7 @@ Before assigning PASS, verify all:
 - Test data and environment are correct.
 - No critical test was skipped or hidden.
 - Artifacts/logs were opened or inspected, not merely produced.
+- For UI/browser tests, current-run screenshot(s) were captured, visually opened/inspected, and confirm the expected UI state.
 - For critical state changes, persistence and side effects were checked.
 - No unresolved contradiction exists among evidence sources.
 
@@ -215,6 +217,7 @@ A concise overall conclusion based only on evidence. Never state the whole featu
 Ask yourself:
 - Did I actually run each test I call PASS?
 - Did I inspect the raw evidence?
+- For any UI/browser test, did I capture and visually inspect current-run screenshot(s)?
 - Does the evidence prove the acceptance criteria?
 - Could this test pass while the feature is broken?
 - Did I accidentally rely on stale artifacts, mocks, or cached results?

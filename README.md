@@ -5,6 +5,7 @@ An Agent Skill that enforces disciplined, evidence-based software testing and QA
 ## Core Principles
 
 - **No execution, no PASS:** Never claim a test passed without actually running it and inspecting the raw output.
+- **Mandatory screenshot verification (UI tests):** UI/browser tests must capture current-run screenshot(s) and visually inspect them before reporting `PASS`.
 - **No fabricated evidence:** Never invent terminal outputs, exit codes, HTTP responses, database rows, logs, or file paths.
 - **Code inspection ≠ runtime verification:** Static code review (`STATIC REVIEW`) does not prove runtime behavior.
 - **Audit assertions:** Verify tests actually assert business requirements and cannot pass while the feature is broken.
